@@ -1,0 +1,369 @@
+/*
+  Адаптивные стили для контрольной работы №3.
+  Подход: Mobile First.
+  Базовые стили рассчитаны на мобильный экран.
+  Расширения добавляются через min-width медиазапросы.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.container,
+.main,
+.section {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(24px, 5vw, 64px);
+}
+
+/* ==========================================================================
+   Шапка и навигация
+   ========================================================================== */
+
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md, 16px);
+  padding-block: clamp(16px, 3vw, 24px);
+}
+
+.site-header__logo {
+  font-size: clamp(28px, 6vw, 40px);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 8px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 16px;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================================================
+   Hero-блок
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+  align-items: center;
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 48px) var(--space-lg, 24px);
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-md, 16px);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 56px);
+  line-height: 1.1;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg, 12px);
+  object-fit: cover;
+}
+
+.hero picture {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 480px);
+  }
+}
+
+/* ==========================================================================
+   Сетка карточек товаров
+   ========================================================================== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md, 8px);
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Каталог и боковой фильтр
+   ========================================================================== */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg, 24px);
+  width: min(100% - 32px, 1200px);
+  max-width: 1200px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+.catalog-filters {
+  grid-area: filters;
+  position: static;
+  order: initial;
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+.catalog-products.section {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.filters-form input[type="number"],
+.filters-form select {
+  min-height: 44px;
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* ==========================================================================
+   Страница товара
+   ========================================================================== */
+
+.product-page__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg, 24px);
+}
+
+.product-page__img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .product-page__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl, 32px);
+  }
+}
+
+/* ==========================================================================
+   Адаптивная таблица характеристик
+   ========================================================================== */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+@media (min-width: 768px) {
+  .product-table {
+    min-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Формы
+   ========================================================================== */
+
+.order-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.order-form__field {
+  margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  width: 100%;
+  min-height: 44px;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 16px);
+  margin-top: var(--space-lg, 24px);
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--checkbox,
+  .order-form__field--wide,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Модальное окно
+   ========================================================================== */
+
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+/* ==========================================================================
+   Кнопки и вспомогательные блоки
+   ========================================================================== */
+
+.button {
+  min-height: 44px;
+}
+
+.breadcrumbs,
+.aside-info,
+.success-message {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  .button--up {
+    right: 16px;
+    bottom: 16px;
+    z-index: 90;
+  }
+}

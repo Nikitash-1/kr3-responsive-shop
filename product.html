@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Товар 1 - SemenA.ru">
+  <title>Товар 1 — SemenA.ru</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">SemenA.ru</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html"> / Каталог</a>
+      <span class="breadcrumbs__current"> / Товар 1</span>
+    </nav>
+
+    <section class="section product-page">
+      <h1>Свекла жёлтая</h1>
+
+      <div class="product-page__layout">
+        <div class="product-page__image-box">
+          <img
+            class="product-page__img"
+            src="images/seed1.jpg"
+            srcset="images/seed1.jpg 640w"
+            sizes="(max-width: 899px) 100vw, 50vw"
+            alt="Свекла жёлтая"
+            width="640"
+            height="480"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+
+        <div class="product-page__info">
+          <p class="product-page__price">Цена: 1000 руб.</p>
+          <p class="product-page__desc">Отличный сорт для выращивания в любых климатических условиях. Высокая урожайность и отличные вкусовые качества.</p>
+
+          <div class="table-wrapper">
+            <table class="product-table">
+              <caption>Характеристики товара</caption>
+              <thead>
+                <tr>
+                  <th>Параметр</th>
+                  <th>Значение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Категория</td>
+                  <td>Семена овощей</td>
+                </tr>
+                <tr>
+                  <td>Срок созревания</td>
+                  <td>Среднеспелый</td>
+                </tr>
+                <tr>
+                  <td>Вес упаковки</td>
+                  <td>3 грамма</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <a class="button" href="order.html" style="margin-top: 20px;">Перейти к оформлению</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SemenA.ru. Все права защищены.</p>
+  </footer>
+
+  <a href="#" class="button button--up" title="Наверх">↑ Наверх</a>
+</body>
+</html>

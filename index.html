@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Главная страница - Интернет-магазин семян SemenA.ru">
+  <title>SemenA.ru - Интернет-магазин семян</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Интернет-магазин семян">
+  <meta property="og:image" content="https://nikitash-1.github.io/kr3-responsive-shop/images/preview.jpg">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">SemenA.ru</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Интернет-магазин семян SemenA.ru</h1>
+        <p>Добро пожаловать. Это главная страница интернет-магазина.</p>
+        <a class="button" href="#popular">Перейти к товарам</a>
+      </div>
+      <picture>
+        <source media="(min-width: 1200px)" srcset="images/seed1.jpg">
+        <source media="(min-width: 768px)" srcset="images/seed1.jpg">
+        <img
+          class="hero__image"
+          src="images/seed1.jpg"
+          alt="Семена для сада"
+          width="640"
+          height="480"
+          loading="eager"
+          decoding="async"
+        >
+      </picture>
+    </section>
+
+    <section class="section" id="advantages">
+      <h2>Преимущества нашего магазина</h2>
+      <ul class="advantages-list">
+        <li>большой выбор товаров;</li>
+        <li>быстрая доставка по всей Солнечной системе;</li>
+        <li>частые скидки и распродажи;</li>
+        <li>человеческая поддержка;</li>
+      </ul>
+    </section>
+
+    <section class="section" id="popular">
+      <h2>Популярные товары</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <span class="product-card__badge">Хит</span>
+          <img
+            class="product-card__image"
+            src="images/seed1.jpg"
+            srcset="images/seed1.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 1"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title">
+            <a class="product-card__link" href="product.html">Товар 1</a>
+          </h3>
+          <p class="product-card__description">Свекла жёлтая.</p>
+          <p class="product-card__price">Цена: 1000 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 1">Заказать</button>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/seed2.jpg"
+            srcset="images/seed2.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 2"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 2</a></h3>
+          <p class="product-card__description">Свекла цилиндр.</p>
+          <p class="product-card__price">Цена: 1500 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 2">Заказать</button>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/seed3.jpg"
+            srcset="images/seed3.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 3"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 3</a></h3>
+          <p class="product-card__description">Свекла ванильная.</p>
+          <p class="product-card__price">Цена: 2000 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 3">Заказать</button>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/seed4.jpg"
+            srcset="images/seed4.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 4"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 4</a></h3>
+          <p class="product-card__description">Кохин Нефрит.</p>
+          <p class="product-card__price">Цена: 2500 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 4">Заказать</button>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/seed5.jpg"
+            srcset="images/seed5.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 5"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 5</a></h3>
+          <p class="product-card__description">Эшшольция Мираж.</p>
+          <p class="product-card__price">Цена: 3000 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 5">Заказать</button>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-card__image"
+            src="images/seed6.jpg"
+            srcset="images/seed6.jpg 640w"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+            alt="Товар 6"
+            width="640"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 6</a></h3>
+          <p class="product-card__description">Дайкон Алмаз.</p>
+          <p class="product-card__price">Цена: 3500 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 6">Заказать</button>
+        </article>
+      </div>
+    </section>
+
+    <aside class="aside-info">
+      <h2>Информация для покупателей</h2>
+      <p>На следующих практических занятиях этот проект будет расширяться: появятся формы, модальное окно, дополнительные страницы, Flex/Grid, БЭМ-структура и адаптивная версия сайта.</p>
+    </aside>
+  </main>
+
+  <footer id="contacts">
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <a href="#" class="button button--up" title="Наверх">↑ Наверх</a>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <h2 id="order-dialog-title">Оформление заявки</h2>
+    <form class="order-form" id="order-form" action="#" method="post" novalidate>
+      <input type="hidden" id="selected-product" name="product">
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name">Имя</label>
+        <input class="order-form__input" id="order-name" name="name" type="text" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-email">E-mail</label>
+        <input class="order-form__input" id="order-email" name="email" type="email" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-phone">Телефон</label>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-topic">Тема заявки</label>
+        <select class="order-form__select" id="order-topic" name="topic" required>
+          <option value="">Выберите тему</option>
+          <option value="product">Заказ товара</option>
+        </select>
+      </div>
+      <div class="order-form__field order-form__field--checkbox">
+        <label><input id="order-agreement" name="agreement" type="checkbox" required> Я согласен на обработку данных</label>
+      </div>
+      <div class="order-form__actions">
+        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="success-message" id="success-message" hidden>Форма успешно отправлена!</p>
+</body>
+</html>
