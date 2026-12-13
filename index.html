@@ -9,9 +9,6 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Интернет-магазин семян">
-  <meta property="og:image" content="https://nikitash-1.github.io/kr3-responsive-shop/images/preview.jpg">
 </head>
 
 <body id="top">
@@ -20,6 +17,13 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
+      
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
@@ -41,17 +45,9 @@
         <a class="button" href="#popular">Перейти к товарам</a>
       </div>
       <picture>
-        <source media="(min-width: 1200px)" srcset="images/seed1.jpg">
-        <source media="(min-width: 768px)" srcset="images/seed1.jpg">
-        <img
-          class="hero__image"
-          src="images/seed1.jpg"
-          alt="Семена для сада"
-          width="640"
-          height="480"
-          loading="eager"
-          decoding="async"
-        >
+        <source media="(min-width: 1200px)" srcset="images/main.jpg">
+        <source media="(min-width: 768px)" srcset="images/main.jpg">
+        <img class="hero__image" src="images/main.jpg" alt="Семена для сада" width="640" height="480" loading="eager" decoding="async">
       </picture>
     </section>
 
@@ -68,145 +64,129 @@
     <section class="section" id="popular">
       <h2>Популярные товары</h2>
       <div class="products-grid">
+        <!-- 1 -->
         <article class="product-card">
           <span class="product-card__badge">Хит</span>
-          <img
-            class="product-card__image"
-            src="images/seed1.jpg"
-            srcset="images/seed1.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Свекла жёлтая — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title">
-            <a class="product-card__link" href="product.html">Товар 1</a>
-          </h3>
+          <img class="product-card__image" src="images/seed1.jpg" alt="Свекла жёлтая — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла жёлтая</a></h3>
           <p class="product-card__description">Свекла жёлтая.</p>
           <p class="product-card__price">Цена: 1000 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 1"
-            aria-label="Заказать: Свекла жёлтая"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Свекла жёлтая" aria-label="Заказать: Свекла жёлтая">Заказать</button>
         </article>
-
+        <!-- 2 -->
         <article class="product-card">
-          <img
-            class="product-card__image"
-            src="images/seed2.jpg"
-            srcset="images/seed2.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Свекла цилиндр — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 2</a></h3>
+          <img class="product-card__image" src="images/seed2.jpg" alt="Свекла цилиндр — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла цилиндр</a></h3>
           <p class="product-card__description">Свекла цилиндр.</p>
           <p class="product-card__price">Цена: 1500 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 2"
-            aria-label="Заказать: Свекла цилиндр"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Свекла цилиндр" aria-label="Заказать: Свекла цилиндр">Заказать</button>
         </article>
-
+        <!-- 3 -->
         <article class="product-card">
-          <img
-            class="product-card__image"
-            src="images/seed3.jpg"
-            srcset="images/seed3.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Свекла ванильная — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 3</a></h3>
+          <img class="product-card__image" src="images/seed3.jpg" alt="Свекла ванильная — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Свекла ванильная</a></h3>
           <p class="product-card__description">Свекла ванильная.</p>
           <p class="product-card__price">Цена: 2000 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 3"
-            aria-label="Заказать: Свекла ванильная"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Свекла ванильная" aria-label="Заказать: Свекла ванильная">Заказать</button>
         </article>
-
+        <!-- 4 -->
         <article class="product-card">
-          <img
-            class="product-card__image"
-            src="images/seed4.jpg"
-            srcset="images/seed4.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Кохин Нефрит — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 4</a></h3>
+          <img class="product-card__image" src="images/seed4.jpg" alt="Кохин Нефрит — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Кохин Нефрит</a></h3>
           <p class="product-card__description">Кохин Нефрит.</p>
           <p class="product-card__price">Цена: 2500 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 4"
-            aria-label="Заказать: Кохин Нефрит"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Кохин Нефрит" aria-label="Заказать: Кохин Нефрит">Заказать</button>
         </article>
-
+        <!-- 5 -->
         <article class="product-card">
-          <img
-            class="product-card__image"
-            src="images/seed5.jpg"
-            srcset="images/seed5.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Эшшольция Мираж — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 5</a></h3>
+          <img class="product-card__image" src="images/seed5.jpg" alt="Эшшольция Мираж — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Эшшольция Мираж</a></h3>
           <p class="product-card__description">Эшшольция Мираж.</p>
           <p class="product-card__price">Цена: 3000 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 5"
-            aria-label="Заказать: Эшшольция Мираж"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Эшшольция Мираж" aria-label="Заказать: Эшшольция Мираж">Заказать</button>
         </article>
-
+        <!-- 6 -->
         <article class="product-card">
-          <img
-            class="product-card__image"
-            src="images/seed6.jpg"
-            srcset="images/seed6.jpg 640w"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            alt="Дайкон Алмаз — семена"
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          >
-          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 6</a></h3>
+          <img class="product-card__image" src="images/seed6.jpg" alt="Дайкон Алмаз — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Дайкон Алмаз</a></h3>
           <p class="product-card__description">Дайкон Алмаз.</p>
           <p class="product-card__price">Цена: 3500 руб.</p>
-          <button
-            class="button product-card__button"
-            type="button"
-            data-product="Товар 6"
-            aria-label="Заказать: Дайкон Алмаз"
-          >Заказать</button>
+          <button class="button product-card__button" type="button" data-product="Дайкон Алмаз" aria-label="Заказать: Дайкон Алмаз">Заказать</button>
+        </article>
+        
+        <!-- ОБНОВЛЕННЫЕ ТОВАРЫ 7-15 -->
+        
+        <!-- 7 (Перец) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed7.jpg" alt="Перец сладкий Пилот F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Перец сладкий Пилот F1</a></h3>
+          <p class="product-card__description">Крупный сладкий перец.</p>
+          <p class="product-card__price">Цена: 250 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Перец сладкий Пилот F1" aria-label="Заказать: Перец сладкий Пилот F1">Заказать</button>
+        </article>
+        <!-- 8 (Томат Джек Пот) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed8.jpg" alt="Томат Джек Пот F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат Джек Пот F1</a></h3>
+          <p class="product-card__description">Детерминантный томат.</p>
+          <p class="product-card__price">Цена: 300 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Томат Джек Пот F1" aria-label="Заказать: Томат Джек Пот F1">Заказать</button>
+        </article>
+        <!-- 9 (Томат Краски) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed9.jpg" alt="Томат черри Краски F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Томат черри Краски F1</a></h3>
+          <p class="product-card__description">Индетерминантный томат черри.</p>
+          <p class="product-card__price">Цена: 350 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Томат черри Краски F1" aria-label="Заказать: Томат черри Краски F1">Заказать</button>
+        </article>
+        <!-- 10 (Капуста) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed10.jpg" alt="Брюссельская капуста Долорес F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Капуста Долорес F1</a></h3>
+          <p class="product-card__description">Брюссельская капуста.</p>
+          <p class="product-card__price">Цена: 220 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Брюссельская капуста Долорес F1" aria-label="Заказать: Брюссельская капуста Долорес F1">Заказать</button>
+        </article>
+        <!-- 11 (Петуния Шок) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed11.jpg" alt="Петуния Шок Вэйв Ред — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Шок Вэйв Ред</a></h3>
+          <p class="product-card__description">Петуния F1 многоцветковая каскадная.</p>
+          <p class="product-card__price">Цена: 400 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Петуния Шок Вэйв Ред" aria-label="Заказать: Петуния Шок Вэйв Ред">Заказать</button>
+        </article>
+        <!-- 12 (Петуния Изи) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed12.jpg" alt="Петуния Изи Вэйв Роуз Фьюжн — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Петуния Изи Вэйв Роуз Фьюжн</a></h3>
+          <p class="product-card__description">Петуния F1 каскадно-ампельная.</p>
+          <p class="product-card__price">Цена: 450 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Петуния Изи Вэйв Роуз Фьюжн" aria-label="Заказать: Петуния Изи Вэйв Роуз Фьюжн">Заказать</button>
+        </article>
+        <!-- 13 (Баклажан Космос) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed13.jpg" alt="Баклажан Космос F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Космос F1</a></h3>
+          <p class="product-card__description">Крупноплодный баклажан.</p>
+          <p class="product-card__price">Цена: 150 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Баклажан Космос F1" aria-label="Заказать: Баклажан Космос F1">Заказать</button>
+        </article>
+        <!-- 14 (Лук порей) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed14.jpg" alt="Лук порей Победитель — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Лук порей Победитель</a></h3>
+          <p class="product-card__description">Высокоурожайный лук порей.</p>
+          <p class="product-card__price">Цена: 200 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Лук порей Победитель" aria-label="Заказать: Лук порей Победитель">Заказать</button>
+        </article>
+        <!-- 15 (Баклажан Катана) -->
+        <article class="product-card">
+          <img class="product-card__image" src="images/seed15.jpg" alt="Баклажан Катана F1 — семена" width="640" height="480" loading="lazy">
+          <h3 class="product-card__title"><a class="product-card__link" href="product.html">Баклажан Катана F1</a></h3>
+          <p class="product-card__description">Длинноплодный баклажан.</p>
+          <p class="product-card__price">Цена: 180 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Баклажан Катана F1" aria-label="Заказать: Баклажан Катана F1">Заказать</button>
         </article>
       </div>
     </section>
@@ -240,7 +220,7 @@
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="order-phone">Телефон</label>
-        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="order-topic">Тема заявки</label>

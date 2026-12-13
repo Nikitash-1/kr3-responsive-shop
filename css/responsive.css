@@ -1,13 +1,8 @@
-/*
-  Адаптивные стили для контрольной работы №3.
-  Подход: Mobile First.
-  Базовые стили рассчитаны на мобильный экран.
-  Расширения добавляются через min-width медиазапросы.
-*/
+/* ==========================================================================
+   Адаптивные стили (Mobile First)
+   ========================================================================== */
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -15,8 +10,7 @@ html {
   scroll-behavior: smooth;
 }
 
-img,
-video {
+img, video {
   max-width: 100%;
   height: auto;
 }
@@ -25,84 +19,125 @@ body {
   overflow-x: hidden;
 }
 
-.container,
-.main,
-.section {
-  width: min(100% - 32px, 1200px);
-  margin-inline: auto;
-}
-
-.section {
-  padding-block: clamp(24px, 5vw, 64px);
-}
-
 /* ==========================================================================
-   Шапка и навигация
+   МОБИЛЬНАЯ ШАПКА И БУРГЕР
    ========================================================================== */
 
-.site-header {
-  position: static;
-}
+@media (max-width: 767px) {
+  .burger {
+    display: block;
+  }
 
-.site-header__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md, 16px);
-  padding-block: clamp(16px, 3vw, 24px);
-}
+  .site-nav {
+    display: none; /* Скрыто по умолчанию */
+    width: 100%;
+    order: 3;
+    margin-top: 10px;
+  }
 
-.site-header__logo {
-  font-size: clamp(28px, 6vw, 40px);
-}
-
-.site-nav {
-  width: 100%;
-}
-
-.site-nav__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm, 8px);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.site-nav__link {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 12px 16px;
-}
-
-@media (min-width: 768px) {
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  .site-nav.is-active {
+    display: block; /* Показывается при клике */
   }
 
   .site-header__inner {
     flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .site-nav {
-    width: auto;
+    flex-wrap: wrap;
   }
 
   .site-nav__list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .site-nav__link {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Активная страница всегда выделяется в мобильном меню */
+  .site-nav__link.site-nav__link--active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
   }
 }
 
 /* ==========================================================================
-   Hero-блок
+   СЕТКА ТОВАРОВ
+   ========================================================================== */
+
+/* 2 колонки на мобильных */
+.products-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; /* Уменьшили gap, чтобы помещалось 2 карточки */
+}
+
+/* 3 колонки на планшетах */
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg, 24px);
+  }
+}
+
+/* 5 колонок на крупных экранах (от 1280px) */
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ==========================================================================
+   КАТАЛОГ: ФИЛЬТР СЛЕВА ОТ ХЭДЕРА ДО НИЗА (DESKTOP)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-areas: "filters products";
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    align-items: start;
+  }
+
+  .catalog-filters {
+    grid-area: filters;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--color-border);
+    padding: 20px;
+    margin: 0;
+    background-color: var(--color-surface);
+  }
+
+  .filter-summary {
+    display: none; /* Скрываем аккордеон на десктопе */
+  }
+  
+  .filter-wrapper {
+    display: block;
+  }
+
+  .catalog-products {
+    grid-area: products;
+    padding: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================================
+   HERO И ОСТАЛЬНОЕ
    ========================================================================== */
 
 .hero {
@@ -110,8 +145,6 @@ body {
   grid-template-columns: 1fr;
   gap: var(--space-lg, 24px);
   align-items: center;
-  width: min(100% - 32px, 1200px);
-  margin-inline: auto;
   padding: clamp(20px, 5vw, 48px) var(--space-lg, 24px);
 }
 
@@ -129,10 +162,12 @@ body {
 .hero__image {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 520px;
   margin-inline: auto;
   border-radius: var(--radius-lg, 12px);
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .hero picture {
@@ -147,146 +182,131 @@ body {
 }
 
 /* ==========================================================================
-   Сетка карточек товаров
+   СТРАНИЦА ТОВАРА (Исправлена адаптивность и таблица)
    ========================================================================== */
 
-.products-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md, 16px);
-}
-
-.product-card {
-  min-width: 0;
-}
-
-.product-card__title,
-.product-card__description {
-  overflow-wrap: anywhere;
-}
-
-.product-card__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md, 8px);
-}
-
-@media (min-width: 640px) {
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1280px) {
-  .products-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* ==========================================================================
-   Каталог и боковой фильтр
-   ========================================================================== */
-
-.catalog-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "filters"
-    "products";
-  gap: var(--space-lg, 24px);
-  width: min(100% - 32px, 1200px);
-  max-width: 1200px;
-  margin-inline: auto;
-  align-items: start;
-}
-
-.catalog-filters {
-  grid-area: filters;
-  position: static;
-  order: initial;
-}
-
-.catalog-products {
-  grid-area: products;
-}
-
-.catalog-products.section {
-  width: 100%;
-  margin-inline: 0;
-}
-
-.filters-form input[type="number"],
-.filters-form select {
-  min-height: 44px;
-}
-
-@media (min-width: 1024px) {
-  .catalog-layout {
-    grid-template-columns: 280px minmax(0, 1fr);
-    grid-template-areas: "filters products";
-  }
-
-  .catalog-filters {
-    position: sticky;
-    top: 88px;
-  }
-}
-
-/* ==========================================================================
-   Страница товара
-   ========================================================================== */
-
+/* Мобильная версия (1 колонка, картинка сверху) */
 .product-page__layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-lg, 24px);
 }
 
-.product-page__img {
+.product-page__image-box {
   width: 100%;
-  height: auto;
+  max-width: 100%;
 }
 
+.product-page__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: var(--border-width-medium) solid var(--color-border);
+}
+
+/* Планшеты и десктоп (картинка слева, текст справа) */
 @media (min-width: 900px) {
   .product-page__layout {
+    /* Две равные колонки */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-xl, 32px);
+    align-items: start; /* Прижимаем картинку к верху */
+  }
+  
+  .product-page__image-box {
+    /* Ограничиваем высоту картинки на больших экранах, чтобы она не растягивалась */
+    max-height: 600px; 
+    overflow: hidden;
+  }
+
+  .product-page__img {
+    max-height: 600px;
+    object-fit: contain;
   }
 }
 
-/* ==========================================================================
-   Адаптивная таблица характеристик
-   ========================================================================== */
+/* На мобильных таблицу делаем карточками, чтобы не было горизонтального скролла */
+@media (max-width: 767px) {
+  .table-wrapper {
+    overflow-x: visible; /* Убираем горизонтальную прокрутку */
+  }
 
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  .product-table {
+    min-width: 100%;
+    display: block;
+  }
+
+  .product-table thead {
+    display: none; /* Скрываем шапку таблицы */
+  }
+
+  .product-table tbody,
+  .product-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table tr {
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    background-color: var(--color-bg);
+  }
+
+  .product-table th,
+  .product-table td {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    padding: 4px 0;
+  }
+
+  .product-table th {
+    background-color: transparent;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+
+  .product-table td {
+    font-weight: var(--font-weight-bold);
+    padding-bottom: 8px;
+  }
 }
 
-.product-table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-}
-
+/* На планшетах и десктопе возвращаем табличный вид */
 @media (min-width: 768px) {
   .product-table {
     min-width: 100%;
+    display: table;
+  }
+  
+  .product-table thead {
+    display: table-header-group;
+  }
+  
+  .product-table tr {
+    display: table-row;
+  }
+
+  .product-table th,
+  .product-table td {
+    display: table-cell;
+    border: var(--border-width-thin) solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+  }
+  
+  .product-table th {
+    background-color: var(--color-surface);
   }
 }
 
 /* ==========================================================================
-   Формы
+   ФОРМЫ
    ========================================================================== */
 
 .order-form {
@@ -336,7 +356,7 @@ body {
 }
 
 /* ==========================================================================
-   Модальное окно
+   МОДАЛЬНОЕ ОКНО И КНОПКИ
    ========================================================================== */
 
 .order-dialog {
@@ -345,19 +365,8 @@ body {
   overflow: auto;
 }
 
-/* ==========================================================================
-   Кнопки и вспомогательные блоки
-   ========================================================================== */
-
 .button {
   min-height: 44px;
-}
-
-.breadcrumbs,
-.aside-info,
-.success-message {
-  width: min(100% - 32px, 1200px);
-  margin-inline: auto;
 }
 
 @media (max-width: 767px) {
