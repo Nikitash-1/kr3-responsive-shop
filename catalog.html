@@ -8,14 +8,16 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -23,10 +25,10 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current"> / Каталог</span>
+      <span class="breadcrumbs__current" aria-current="page"> / Каталог</span>
     </nav>
 
     <section class="section">
@@ -60,51 +62,51 @@
         <div class="products-grid">
           <article class="product-card">
             <span class="product-card__badge">Новинка</span>
-            <img class="product-card__image" src="images/seed1.jpg" alt="Товар 1" loading="lazy">
+            <img class="product-card__image" src="images/seed1.jpg" alt="Свекла жёлтая — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 1</a></h3>
             <p class="product-card__description">Свекла жёлтая.</p>
             <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла жёлтая»">Подробнее</a>
           </article>
 
           <article class="product-card">
-            <img class="product-card__image" src="images/seed2.jpg" alt="Товар 2" loading="lazy">
+            <img class="product-card__image" src="images/seed2.jpg" alt="Свекла цилиндр — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 2</a></h3>
             <p class="product-card__description">Свекла цилиндр.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла цилиндр»">Подробнее</a>
           </article>
 
           <article class="product-card">
-            <img class="product-card__image" src="images/seed3.jpg" alt="Товар 3" loading="lazy">
+            <img class="product-card__image" src="images/seed3.jpg" alt="Свекла ванильная — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 3</a></h3>
             <p class="product-card__description">Свекла ванильная.</p>
             <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Свекла ванильная»">Подробнее</a>
           </article>
 
           <article class="product-card">
-            <img class="product-card__image" src="images/seed4.jpg" alt="Товар 4" loading="lazy">
+            <img class="product-card__image" src="images/seed4.jpg" alt="Кохин Нефрит — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 4</a></h3>
             <p class="product-card__description">Кохин Нефрит.</p>
             <p class="product-card__price">Цена: 2500 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Кохин Нефрит»">Подробнее</a>
           </article>
 
           <article class="product-card">
-            <img class="product-card__image" src="images/seed5.jpg" alt="Товар 5" loading="lazy">
+            <img class="product-card__image" src="images/seed5.jpg" alt="Эшшольция Мираж — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 5</a></h3>
             <p class="product-card__description">Эшшольция Мираж.</p>
             <p class="product-card__price">Цена: 3000 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Эшшольция Мираж»">Подробнее</a>
           </article>
 
           <article class="product-card">
-            <img class="product-card__image" src="images/seed6.jpg" alt="Товар 6" loading="lazy">
+            <img class="product-card__image" src="images/seed6.jpg" alt="Дайкон Алмаз — семена" width="640" height="480" loading="lazy">
             <h3 class="product-card__title"><a class="product-card__link" href="product.html">Товар 6</a></h3>
             <p class="product-card__description">Дайкон Алмаз.</p>
             <p class="product-card__price">Цена: 3500 руб.</p>
-            <a class="button product-card__button" href="product.html">Подробнее</a>
+            <a class="button product-card__button" href="product.html" aria-label="Подробнее о товаре «Дайкон Алмаз»">Подробнее</a>
           </article>
         </div>
       </section>
@@ -116,6 +118,8 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
-  <a href="#" class="button button--up" title="Наверх">↑ Наверх</a>
+  <a href="#top" class="button button--up" title="Наверх">
+    <span aria-hidden="true">↑</span> Наверх
+  </a>
 </body>
 </html>

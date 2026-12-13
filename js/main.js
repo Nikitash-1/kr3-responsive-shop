@@ -10,24 +10,48 @@ const closeDialogButton = document.getElementById('close-order-dialog');
 // Получаем скрытое поле, в которое будет записан выбранный товар.
 const selectedProductInput = document.getElementById('selected-product');
 
+// Храним элемент, с которого открыли модальное окно, чтобы вернуть на него фокус.
+let lastFocusedElement = null;
+
 // Перебираем все кнопки «Заказать».
 orderButtons.forEach((button) => {
   button.addEventListener('click', () => {
+    // Запоминаем кнопку, с которой открыли диалог.
+    lastFocusedElement = button;
+
     // Получаем название товара из data-атрибута.
     const productName = button.dataset.product;
 
     // Записываем название товара в скрытое поле формы.
-    selectedProductInput.value = productName;
+    if (selectedProductInput) {
+      selectedProductInput.value = productName;
+    }
 
     // Открываем модальное окно.
-    orderDialog.showModal();
+    if (orderDialog) {
+      orderDialog.showModal();
+    }
   });
 });
 
+// Возврат фокуса на элемент, открывший диалог.
+function restoreFocus() {
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+}
+
 // Закрываем модальное окно по кнопке «Закрыть».
-closeDialogButton.addEventListener('click', () => {
-  orderDialog.close();
-});
+if (closeDialogButton && orderDialog) {
+  closeDialogButton.addEventListener('click', () => {
+    orderDialog.close();
+  });
+}
+
+// На всякий случай возвращаем фокус при любом закрытии dialog.
+if (orderDialog) {
+  orderDialog.addEventListener('close', restoreFocus);
+}
 
 // Получаем форму заявки.
 const orderForm = document.getElementById('order-form');
@@ -36,39 +60,45 @@ const orderForm = document.getElementById('order-form');
 const successMessage = document.getElementById('success-message');
 
 // Обрабатываем отправку формы.
-orderForm.addEventListener('submit', (event) => {
-  // Отменяем стандартную отправку формы,
-  // потому что backend пока не подключён.
-  event.preventDefault();
+if (orderForm) {
+  orderForm.addEventListener('submit', (event) => {
+    // Отменяем стандартную отправку формы, потому что backend пока не подключён.
+    event.preventDefault();
 
-  // Сбрасываем предыдущие признаки ошибок.
-  const formElements = Array.from(orderForm.elements);
+    // Сбрасываем предыдущие признаки ошибок.
+    const formElements = Array.from(orderForm.elements);
 
-  formElements.forEach((element) => {
-    if (element.willValidate) {
-      element.removeAttribute('aria-invalid');
-    }
-  });
-
-  // Проверяем встроенные HTML-ограничения формы.
-  if (!orderForm.checkValidity()) {
     formElements.forEach((element) => {
-      if (element.willValidate && !element.checkValidity()) {
-        element.setAttribute('aria-invalid', 'true');
+      if (element.willValidate) {
+        element.removeAttribute('aria-invalid');
       }
     });
 
-    // Показываем стандартные сообщения браузера.
-    orderForm.reportValidity();
-    return;
-  }
+    // Проверяем встроенные HTML-ограничения формы.
+    if (!orderForm.checkValidity()) {
+      formElements.forEach((element) => {
+        if (element.willValidate && !element.checkValidity()) {
+          element.setAttribute('aria-invalid', 'true');
+        }
+      });
 
-  // Показываем сообщение об успешной отправке.
-  successMessage.hidden = false;
+      // Показываем стандартные сообщения браузера.
+      orderForm.reportValidity();
+      return;
+    }
 
-  // Очищаем форму.
-  orderForm.reset();
+    // Показываем сообщение об успешной отправке и переводим на него фокус.
+    if (successMessage) {
+      successMessage.hidden = false;
+      successMessage.focus();
+    }
 
-  // Закрываем модальное окно.
-  orderDialog.close();
-});
+    // Очищаем форму.
+    orderForm.reset();
+
+    // Закрываем модальное окно.
+    if (orderDialog) {
+      orderDialog.close();
+    }
+  });
+}

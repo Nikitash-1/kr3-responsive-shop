@@ -6,14 +6,14 @@
   /* --- Основные цвета --- */
   --color-bg: #ffffff;
   --color-text: #222222;
-  --color-muted: #666666;
-  --color-primary: #2f9c4a;
-  --color-primary-dark: #1d6c34;
+  --color-muted: #4b5563;
+  --color-primary: #1d6c34;
+  --color-primary-dark: #145026;
   --color-border: #d6e8bf;
   --color-surface: #d4e0c6;
   --color-surface-accent: #224629;
   --color-danger: #b00020;
-  --color-success: #179c22;
+  --color-success: #0f6b18;
   --color-success-bg: #eefaf0;
   --color-white: #ffffff;
 
@@ -46,7 +46,7 @@
   --size-container-width: 1100px;
   --size-image-height: 200px;
   --size-filter-width: 260px;
-  
+
   /* Позиционирование элементов */
   --pos-badge-top: 10px;
   --pos-badge-right: 10px;
@@ -63,7 +63,7 @@
   --border-width-thin: 1px;
   --border-width-medium: 2px;
   --border-width-thick: 4px;
-  --outline-width: 2px;
+  --outline-width: 3px;
   --outline-offset-sm: 3px;
   --outline-offset-md: 4px;
 
@@ -162,6 +162,33 @@ a:focus-visible {
 .button:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   3.1. SKIP-LINK И ЕДИНЫЙ ФОКУС (A11y)
+   ========================================================================== */
+
+:focus-visible {
+  outline: var(--outline-width) solid var(--color-primary);
+  outline-offset: var(--outline-offset-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 8px 12px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
 }
 
 
@@ -384,7 +411,6 @@ a:focus-visible {
 
 /* ==========================================================================
    10. КАТАЛОГ
-   (catalog-layout, catalog-filters, catalog-products, filters-form)
    ========================================================================== */
 
 .catalog-layout {
@@ -433,7 +459,7 @@ a:focus-visible {
 
 .filters-form input[type="number"] {
   width: var(--size-full);
-  padding: var(--space-sm) var(--padding-form-input); 
+  padding: var(--space-sm) var(--padding-form-input);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-sm);
   font: inherit;
@@ -566,6 +592,11 @@ a:focus-visible {
   border: var(--border-width-thin) solid var(--color-success);
   border-radius: var(--radius-sm);
   text-align: center;
+}
+
+.success-message:focus-visible {
+  outline: var(--outline-width) solid var(--color-success);
+  outline-offset: var(--outline-offset-sm);
 }
 
 /* Фиксированная кнопка "Наверх" */

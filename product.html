@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SemenA.ru</a>
@@ -23,11 +25,11 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html"> / Каталог</a>
-      <span class="breadcrumbs__current"> / Товар 1</span>
+      <span class="breadcrumbs__current" aria-current="page"> / Товар 1</span>
     </nav>
 
     <section class="section product-page">
@@ -40,7 +42,7 @@
             src="images/seed1.jpg"
             srcset="images/seed1.jpg 640w"
             sizes="(max-width: 899px) 100vw, 50vw"
-            alt="Свекла жёлтая"
+            alt="Свекла жёлтая — семена"
             width="640"
             height="480"
             loading="eager"
@@ -57,21 +59,21 @@
               <caption>Характеристики товара</caption>
               <thead>
                 <tr>
-                  <th>Параметр</th>
-                  <th>Значение</th>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Значение</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Категория</td>
+                  <th scope="row">Категория</th>
                   <td>Семена овощей</td>
                 </tr>
                 <tr>
-                  <td>Срок созревания</td>
+                  <th scope="row">Срок созревания</th>
                   <td>Среднеспелый</td>
                 </tr>
                 <tr>
-                  <td>Вес упаковки</td>
+                  <th scope="row">Вес упаковки</th>
                   <td>3 грамма</td>
                 </tr>
               </tbody>
@@ -88,6 +90,8 @@
     <p>&copy; 2026 SemenA.ru. Все права защищены.</p>
   </footer>
 
-  <a href="#" class="button button--up" title="Наверх">↑ Наверх</a>
+  <a href="#top" class="button button--up" title="Наверх">
+    <span aria-hidden="true">↑</span> Наверх
+  </a>
 </body>
 </html>
